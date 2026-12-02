@@ -415,6 +415,7 @@ function ensureStudentPasswordChangeUI() {
   const card = document.createElement("section");
   card.id = "student-password-card";
   card.className = "portal-card";
+    card.hidden = true;
   card.style.cssText =
     "margin-top:24px;padding:24px;border-radius:14px;" +
     "border:1px solid #dbe3ee;background:#fff;";
@@ -474,6 +475,23 @@ function ensureStudentPasswordChangeUI() {
   `;
 
   studentSection.appendChild(card);
+    const toggleButton = $("student-change-password-toggle");
+
+  if (toggleButton) {
+    toggleButton.addEventListener("click", () => {
+      card.hidden = !card.hidden;
+
+      if (card.hidden) {
+        toggleButton.textContent = "Change Password";
+      } else {
+        toggleButton.textContent = "Close Password Form";
+        card.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+    });
+  }
 
   $("student-change-password-form").addEventListener(
     "submit",
@@ -636,6 +654,8 @@ if (profile.role === "student") {
 
   $("admin-section").hidden = profile.role !== "admin";
   $("student-section").hidden = profile.role !== "student";
+    $("student-change-password-toggle").hidden =
+    profile.role !== "student";
 
   if (profile.role === "student") {
     $("student-details").textContent =
